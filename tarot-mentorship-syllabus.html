@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarot Mentorship Syllabus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Scholarly Mystic (Stone, Indigo, White, Amber) --><!-- Application Structure Plan: A 2-column SPA (fixed sidebar nav, main scrollable content) that scrolls to content sections. This structure mirrors the report's linear 9-module flow, which is ideal for a syllabus. User flow is: 1. Land on Overview. 2. Use nav to jump to any Module. 3. Scroll through content. --><!-- Visualization & Content Choices: 1. Report Info: 9 module titles -> Goal: Show course progression -> Viz: HTML/CSS Flexbox 'timeline' -> Interaction: Click-to-scroll -> Justification: More visual than a list. (Vanilla JS). 2. Report Info: 30/30 lesson details -> Goal: Clearly present lesson halves -> Viz: HTML/CSS 2-column grid -> Interaction: None (presentational) -> Justification: More responsive/modern than a table. 3. Report Info: Deck composition (78 cards = 22 Major + 4x14 Minor) -> Goal: Visualize deck structure -> Viz: Chart.js Donut Chart -> Data: [22, 14, 14, 14, 14] (Majors, Wands, Cups, Swords, Pentacles) -> Justification: Adds a quantitative visual derived from the report's implicit data. (Chart.js). --><!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --><style>
+        body {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            @apply block w-full px-4 py-3 text-left text-lg rounded-lg transition-all duration-200 ease-in-out hover:bg-indigo-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-400;
+        }
+        .nav-link.active {
+            @apply bg-amber-400 text-indigo-900 font-bold shadow-lg;
+        }
+        .section-card {
+            @apply bg-white rounded-2xl shadow-xl overflow-hidden border border-stone-200;
+        }
+        .section-title {
+            /* Set to user-requested size and weight (text-lg font-semibold) to ensure the Three-Card Spread sub-heading pops more. */
+            @apply text-lg font-semibold text-indigo-800 mb-3 pb-1 border-b border-indigo-200;
+        }
+        .card-title {
+            @apply text-2xl font-semibold text-white bg-indigo-800 px-6 py-4;
+        }
+        .nav-timeline-link {
+            @apply block px-4 py-2 bg-stone-200 text-indigo-800 rounded-full font-semibold transition-all duration-200 hover:bg-amber-400 hover:text-indigo-900 shadow;
+        }
+    </style>
+</head>
+<body class="bg-stone-100 text-stone-800">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        
+        <nav class="w-full md:w-64 lg:w-80 bg-indigo-900 text-white p-6 shadow-2xl md:fixed md:h-screen md:overflow-y-auto">
+            <h1 class="text-3xl font-bold mb-8 text-center text-amber-400">Tarot Mentorship</h1>
+            <ul class="space-y-3" id="navigation">
+                <li><a href="#overview" class="nav-link active">Overview</a></li>
+                <li><a href="#session-1" class="nav-link">M1: Elements & Numbers</a></li>
+                <li><a href="#session-2" class="nav-link">M2: Wands</a></li>
+                <li><a href="#session-3" class="nav-link">M3: Pentacles</a></li>
+                <li><a href="#session-4" class="nav-link">M4: Swords</a></li>
+                <li><a href="#session-5" class="nav-link">M5: Cups</a></li>
+                <li><a href="#session-6" class="nav-link">M6: Court Cards</a></li>
+                <li><a href="#session-7" class="nav-link">M7: Major Arcana 0 - X</a></li>
+                <li><a href="#session-8" class="nav-link">M8: Major Arcana XI - XXI</a></li>
+                <li><a href="#session-9" class="nav-link">M9: Astrology</a></li>
+            </ul>
+        </nav>
+
+        <main class="flex-1 md:ml-64 lg:ml-80 p-6 md:p-12">
+            
+            <section id="overview" class="mb-16">
+                <h2 class="section-title">Course Overview</h2>
+                <div class="section-card p-8 mb-8">
+                    <h3 class="text-2xl font-semibold text-indigo-800 mb-3">Course Goal</h3>
+                    <p class="text-lg leading-relaxed">To provide a comprehensive, intuitive understanding of the 78-card deck while building confidence in reading for self and others.</p>
+                    <h3 class="text-2xl font-semibold text-indigo-800 mt-6 mb-3">Format</h3>
+                    <p class="text-lg leading-relaxed">There are <strong>9 modules</strong> broken into sessions. Each session is 60 minutes, split into 30 minutes of instruction and 30 minutes of practical application. The amount of sessions per module depends on how quickly the mentee progresses through the module.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="section-card p-8">
+                        <h3 class="text-2xl font-semibold text-indigo-800 mb-4 text-center">9-Module Journey</h3>
+                        <p class="text-center mb-6">This timeline shows the progression of the course. Click any session to jump to its details.</p>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <a href="#session-1" class="nav-timeline-link">M1: Elements & Numbers</a>
+                            <a href="#session-2" class="nav-timeline-link">M2: Wands</a>
+                            <a href="#session-3" class="nav-timeline-link">M3: Pentacles</a>
+                            <a href="#session-4" class="nav-timeline-link">M4: Swords</a>
+                            <a href="#session-5" class="nav-timeline-link">M5: Cups</a>
+                            <a href="#session-6" class="nav-timeline-link">M6: Court Cards</a>
+                            <a href="#session-7" class="nav-timeline-link">M7: Major Arcana 0 - X</a>
+                            <a href="#session-8" class="nav-timeline-link">M8: Major Arcana XI - XXI</a>
+                            <a href="#session-9" class="nav-timeline-link">M9: Astrology</a>
+                        </div>
+                    </div>
+                    <div class="section-card p-8">
+                        <h3 class="text-2xl font-semibold text-indigo-800 mb-4 text-center">Deck Structure</h3>
+                        <p class="text-center mb-4">The 78-card deck is composed of the Major Arcana and four suits of the Minor Arcana.</p>
+                        <div class="chart-container">
+                            <canvas id="deckChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="session-1" class="mb-16">
+                <h2 class="section-title">Module 1: Elements & Numbers</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="section-card">
+                        <h3 class="card-title">Instruction (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg leading-relaxed">Mentees will learn how they can apply understanding of elements and numbers to quickly memorize the meaning of the tarot cards.</p>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <h3 class="card-title">Practical Application (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Three-Card Spread:</p>
+                            <p>Mentee practices tarot reading by drawing only from the Minor Arcana and applying the knowledge gained from the lesson</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="session-2" class="mb-16">
+                <h2 class="section-title">Module 2: Wands</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="section-card">
+                        <h3 class="card-title">Instruction (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">The Minor Arcana:</p>
+                            <p class="mb-4">Element (Fire).</p>
+                            <p class="text-lg font-semibold mb-2">Wands (Ace-Ten):</p>
+                            <p>Discuss the numerical progression and focus on key information for each card.</p>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <h3 class="card-title">Practical Application (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Three-Card Spread:</p>
+                            <p>Mentee practices tarot reading by drawing only from the Wands suit of the Minor Arcana (except Court Cards) and applying the knowledge gained from the lesson</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="session-3" class="mb-16">
+                <h2 class="section-title">Module 3: Pentacles</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="section-card">
+                        <h3 class="card-title">Instruction (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Pentacles (or Coins):</p>
+                            <p class="mb-4">Element (Earth).</p>
+                            <p class="text-lg font-semibold mb-2">Pentacles (Ace-Ten):</p>
+                            <p>Discuss the numerical progression and focus on key information for each card.</p>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <h3 class="card-title">Practical Application (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Three-Card Spread:</p>
+                            <p>Mentee practices tarot reading by drawing only from the Wands and Pentacles suits of the Minor Arcana (except Court Cards) and applying the knowledge gained from the lesson</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="session-4" class="mb-16">
+                <h2 class="section-title">Module 4: Swords</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="section-card">
+                        <h3 class="card-title">Instruction (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Swords:</p>
+                            <p class="mb-4">Element (Air).</p>
+                            <p class="text-lg font-semibold mb-2">Swords (Ace-Ten):</p>
+                            <p>Discuss the numerical progression and focus on key information for each card.</p>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <h3 class="card-title">Practical Application (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Three-Card Spread:</p>
+                            <p>Mentee practices tarot reading by drawing only from the Wands, Pentacles, and Swords suits of the Minor Arcana (except Court Cards) and applying the knowledge gained from the lesson</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="session-5" class="mb-16">
+                <h2 class="section-title">Module 5: Cups</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="section-card">
+                        <h3 class="card-title">Instruction (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Cups:</p>
+                            <p class="mb-4">Element (Water).</p>
+                            <p class="text-lg font-semibold mb-2">Cups (Ace-Ten):</p>
+                            <p>Discuss the numerical progression and focus on key information for each card.</p>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <h3 class="card-title">Practical Application (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Three-Card Spread:</p>
+                            <p>Mentee practices tarot reading by drawing only from the suits of the Minor Arcana (except Court Cards) and applying the knowledge gained from the lesson</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="session-6" class="mb-16">
+                <h2 class="section-title">Module 6: Court Cards</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="section-card">
+                        <h3 class="card-title">Instruction (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">The Court Hierarchy:</p>
+                            <p class="mb-4">Discuss the roles (Page, Knight, Queen, King).</p>
+                            <p class="text-lg font-semibold mb-2">Interpretation:</p>
+                            <p class="mb-4">Courts represent people, personality traits, or situations. Mentees will learn how to combine the Rank (role) and the Suit (element) to interpret them.</p>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <h3 class="card-title">Practical Application (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Three-Card Spread:</p>
+                            <p>Mentee practices tarot reading by drawing only from the Court Cards and applying the knowledge gained from the lesson</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="session-7" class="mb-16">
+                <h2 class="section-title">Module 7: Major Arcana 0 - X</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="section-card">
+                        <h3 class="card-title">Instruction (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Major Arcana (0-X):</p>
+                            <p class="mb-4">Deep dive into the first half of the Major Arcana, focusing on initial lessons, personal development, and understanding the core archetypes from The Fool to The Wheel of Fortune.</p>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <h3 class="card-title">Practical Application (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Three-Card Spread:</p>
+                            <p>Mentee performs a 3-card spread using only Major Arcana cards (0-X).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="session-8" class="mb-16">
+                <h2 class="section-title">Module 8: Major Arcana XI - XXI</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="section-card">
+                        <h3 class="card-title">Instruction (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Major Arcana (XI-XXI):</p>
+                            <p class="mb-4">Completing the Fool's Journey, focusing on ultimate fulfillment, spiritual awakening, and integration of life's lessons from Justice to The World.</p>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <h3 class="card-title">Practical Application (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Three-Card Spread:</p>
+                            <p>Mentee performs a 3-card spread using only Major Arcana cards (XI-XXI).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="session-9" class="mb-16">
+                <h2 class="section-title">Module 9: Astrology</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="section-card">
+                        <h3 class="card-title">Instruction (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Basic Correspondences:</p>
+                            <p class="mb-4">Overview of the relationship between Major Arcana and Minor Arcana with Astrology.</p>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <h3 class="card-title">Practical Application (30 min)</h3>
+                        <div class="p-6">
+                            <p class="text-lg font-semibold mb-2">Three-Card Spread:</p>
+                            <p>Mentee practices tarot readings using the full tarot deck.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            stone: tailwind.colors.stone,
+                            indigo: tailwind.colors.indigo,
+                            amber: tailwind.colors.amber,
+                        },
+                        fontFamily: {
+                            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                            serif: ['Georgia', 'Times New Roman', 'Times', 'serif'],
+                        }
+                    }
+                }
+            }
+
+            const ctx = document.getElementById('deckChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Major Arcana', 'Wands (Minor)', 'Cups (Minor)', 'Swords (Minor)', 'Pentacles (Minor)'],
+                    datasets: [{
+                        label: 'Deck Composition',
+                        data: [22, 14, 14, 14, 14],
+                        backgroundColor: [
+                            'rgba(67, 56, 202, 0.8)',  // Indigo for Major Arcana
+                            'rgba(255, 99, 132, 0.8)', // Pastel Red for Wands (changed from amber)
+                            'rgba(59, 130, 246, 0.8)', // Blue for Cups
+                            'rgba(167, 139, 250, 0.8)',// Light Purple for Swords
+                            'rgba(16, 185, 129, 0.8)'  // Green for Pentacles
+                        ],
+                        borderColor: [
+                            '#ffffff',
+                            '#ffffff',
+                            '#ffffff',
+                            '#ffffff',
+                            '#ffffff'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#333',
+                                font: {
+                                    family: 'Georgia',
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + ' cards';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const navLinks = document.querySelectorAll('#navigation .nav-link');
+            const sections = document.querySelectorAll('main section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${entry.target.id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.currentTarget.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            const timelineLinks = document.querySelectorAll('.nav-timeline-link');
+            timelineLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.currentTarget.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
